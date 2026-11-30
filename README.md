@@ -19,6 +19,7 @@ Si Windows affiche « Windows a protégé votre ordinateur », clique sur **Info
 - **Les pièges signalés** : objet sans valeur connue (TBD), objet qui se revend mal (demande faible), prix qui baisse ou qui monte en ce moment, prix minimum (≥).
 - **Fourchette de prix** : le calcul utilise le milieu de la fourchette du site, ou le prix bas ou haut si tu préfères (Réglages).
 - **Copier** : un résumé de l'échange à coller sur Discord.
+- **Mises à jour automatiques** : BSSTrade vérifie au lancement puis toutes les 3 heures, télécharge la nouvelle version en arrière-plan et l'installe quand tu le fermes.
 
 ## D'où viennent les valeurs
 
