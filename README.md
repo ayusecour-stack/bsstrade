@@ -5,6 +5,8 @@ Tu mets ce que tu donnes d'un côté, ce que tu reçois de l'autre, et BSSTrade 
 
 ## Télécharger
 
+Site : **https://bsstrade.pages.dev**
+
 👉 [**BSSTrade-Setup.exe**](https://github.com/ayusecour-stack/bsstrade/releases/latest/download/BSSTrade-Setup.exe)
 
 Lance le fichier, l'installation prend quelques secondes et un raccourci **BSSTrade** apparaît sur le bureau.
