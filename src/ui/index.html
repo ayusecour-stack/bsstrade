@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' nt-img: data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>BSSTrade</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="titlebar">
+  <div class="brand"><img src="../../assets/icon.png" alt=""><b>BSSTrade</b><span>Échanges Bee Swarm</span></div>
+  <div class="status" id="status" title="">
+    <i class="dot"></i><span id="statusText">Chargement des valeurs…</span>
+    <button class="icon-btn" id="btnRefresh" title="Recharger les valeurs du site"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button>
+  </div>
+  <button class="upd" id="upd" hidden></button>
+  <button class="top-btn" id="btnSettings" title="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Réglages</span></button>
+</header>
+
+<main class="trade">
+  <section class="side give" data-side="give">
+    <div class="side-head">
+      <div class="side-title"><span class="side-tag">TOI</span><div><h2>Tu donnes</h2><p>Ce que tu mets dans l’échange</p></div></div>
+      <div class="side-total"><div><b id="giveTotal">0</b><small>Signs</small></div><em id="giveRange"></em></div>
+    </div>
+    <div class="slots" id="giveSlots"></div>
+    <div class="side-foot"><span id="giveCount">Aucun objet</span><button class="ghost" data-clear="give">Vider ce côté</button></div>
+  </section>
+
+  <section class="center" id="center">
+    <div class="verdict" id="verdict"></div>
+    <svg class="scale" id="scale" viewBox="0 0 260 150" aria-hidden="true">
+      <defs>
+        <linearGradient id="gBeam" x1="0" x2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#f29d2e"/></linearGradient>
+      </defs>
+      <path class="sc-post" d="M130 44 L130 132"/>
+      <path class="sc-base" d="M96 136 Q130 124 164 136 Z"/>
+      <g id="scBeam" class="sc-beam"><rect x="38" y="40" width="184" height="7" rx="3.5" fill="url(#gBeam)"/></g>
+      <circle class="sc-pivot" cx="130" cy="43.5" r="7"/>
+      <g id="scPanL" class="sc-pan give"><path class="sc-str" d="M0 0 L-24 42 M0 0 L24 42"/><path class="sc-dish" d="M-32 42 Q0 64 32 42 Z"/><text id="scTxtL" x="0" y="72">0</text></g>
+      <g id="scPanR" class="sc-pan get"><path class="sc-str" d="M0 0 L-24 42 M0 0 L24 42"/><path class="sc-dish" d="M-32 42 Q0 64 32 42 Z"/><text id="scTxtR" x="0" y="72">0</text></g>
+    </svg>
+    <div class="v-compare" id="compare"></div>
+    <ul class="v-notes" id="notes"></ul>
+    <div class="v-actions">
+      <button class="ghost" id="btnSwap" title="Échanger les deux côtés"><svg viewBox="0 0 24 24"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg>Inverser</button>
+      <button class="ghost" id="btnCopy" title="Copier un résumé (pour Discord par exemple)"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copier</button>
+      <button class="ghost danger" id="btnClear" title="Tout enlever"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Vider</button>
+    </div>
+  </section>
+
+  <section class="side get" data-side="get">
+    <div class="side-head">
+      <div class="side-title"><span class="side-tag">LUI</span><div><h2>Tu reçois</h2><p>Ce que l’autre joueur te donne</p></div></div>
+      <div class="side-total"><div><b id="getTotal">0</b><small>Signs</small></div><em id="getRange"></em></div>
+    </div>
+    <div class="slots" id="getSlots"></div>
+    <div class="side-foot"><span id="getCount">Aucun objet</span><button class="ghost" data-clear="get">Vider ce côté</button></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Valeurs : <a href="#" id="siteLink">bssmvalues.com</a></span><span class="sep">·</span>
+  <span>1 Sign = la valeur d’un Star Sign</span><span class="sep">·</span>
+  <span id="footMode">Prix utilisé : moyen</span><span class="sep">·</span>
+  <span>Raccourcis : <kbd>Ctrl</kbd>+<kbd>F</kbd> chercher, <kbd>Échap</kbd> fermer</span>
+</footer>
+
+<!-- Choix des objets -->
+<div class="modal" id="picker" hidden>
+  <div class="sheet picker">
+    <div class="pk-head">
+      <div class="seg" id="pkSide"><button data-side="give">Tu donnes</button><button data-side="get">Tu reçois</button></div>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="pkSearch" type="text" autocomplete="off" spellcheck="false" placeholder="Chercher un objet : Bee Cub, BBV, 13 wfc…"></label>
+      <button class="icon-btn x" id="pkClose" title="Fermer (Échap)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="pk-body">
+      <nav class="pk-nav" id="pkNav"></nav>
+      <div class="pk-main" id="pkMain">
+        <div class="pk-tools"><h3 id="pkTitle">Stickers</h3>
+          <select id="pkSort" title="Trier"><option value="value">Valeur : la plus haute</option><option value="value-asc">Valeur : la plus basse</option><option value="name">Nom : A → Z</option><option value="demand">Demande : la plus forte</option></select>
+        </div>
+        <div class="pk-scroll" id="pkScroll"><div class="pk-grid" id="pkGrid"></div></div>
+      </div>
+    </div>
+    <div class="pk-foot"><span id="pkAdded">Clique sur un objet pour l’ajouter. Tu peux en ajouter plusieurs d’affilée.</span><button class="primary" id="pkDone">Terminé</button></div>
+  </div>
+</div>
+
+<!-- Réglages -->
+<div class="modal" id="settings" hidden>
+  <div class="sheet small">
+    <div class="sh-head"><h3>Réglages</h3><button class="icon-btn x" id="stClose" title="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="st-row">
+      <div><b>Prix utilisé pour le calcul</b><p>Le site donne une fourchette (prix bas – prix haut). Par défaut on prend le milieu, comme le calculateur du site.</p></div>
+      <div class="seg" id="stMode"><button data-v="low">Bas</button><button data-v="mid">Moyen</button><button data-v="high">Haut</button></div>
+    </div>
+    <div class="st-row">
+      <div><b>« Équitable » si l’écart est sous</b><p>En dessous de cet écart, l’échange est affiché comme équitable.</p></div>
+      <div class="seg" id="stFair"><button data-v="2">2 %</button><button data-v="5">5 %</button><button data-v="10">10 %</button></div>
+    </div>
+    <div class="st-row">
+      <div><b>Mises à jour</b><p id="stUpdate">—</p></div>
+      <button class="ghost" id="stUpdBtn">Rechercher</button>
+    </div>
+    <div class="st-row">
+      <div><b>Valeurs</b><p id="stValues">—</p></div>
+      <button class="ghost" id="stSite">Ouvrir bssmvalues.com</button>
+    </div>
+    <p class="st-about" id="stAbout">BSSTrade</p>
+  </div>
+</div>
+
+<!-- Après une mise à jour -->
+<div class="modal" id="news" hidden>
+  <div class="sheet small">
+    <div class="sh-head"><h3 id="newsTitle">BSSTrade a été mis à jour</h3></div>
+    <div class="news-notes" id="newsNotes"></div>
+    <div class="news-foot"><button class="primary" id="newsOk">Compris</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="values.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

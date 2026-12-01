@@ -1,0 +1,61 @@
+{
+  "name": "bsstrade",
+  "productName": "BSSTrade",
+  "version": "1.0.1",
+  "private": true,
+  "description": "BSSTrade : calculateur d'échanges Bee Swarm Simulator avec les valeurs de bssmvalues.com",
+  "main": "src/main.js",
+  "author": "BSSTrade",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "icons": "node scripts/make-icon.js",
+    "test": "node scripts/test-values.js",
+    "snap": "node scripts/snap.js",
+    "dist": "node scripts/make-icon.js && electron-builder --win nsis --publish never",
+    "release": "node scripts/release.js"
+  },
+  "devDependencies": {
+    "electron": "45.3.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.bsstrade.app",
+    "productName": "BSSTrade",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**",
+      "assets/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "BSSTrade",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "uninstallDisplayName": "BSSTrade"
+    },
+    "artifactName": "BSSTrade-Setup.${ext}",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "ayusecour-stack",
+        "repo": "bsstrade",
+        "releaseType": "release"
+      }
+    ],
+    "copyright": "© 2026 BSSTrade"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}

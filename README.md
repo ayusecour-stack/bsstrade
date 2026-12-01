@@ -23,6 +23,11 @@ Si Windows affiche « Windows a protégé votre ordinateur », clique sur **Info
 - **Copier** : un résumé de l'échange à coller sur Discord.
 - **Mises à jour automatiques** : BSSTrade vérifie au lancement puis toutes les 3 heures, télécharge la nouvelle version en arrière-plan et l'installe quand tu le fermes.
 
+## Sécurité
+
+BSSTrade ne demande ni ton mot de passe ni ton compte Roblox, et ne touche pas au jeu : il ne lit pas Roblox et n'appuie sur aucune touche.
+Tu peux faire vérifier le fichier par des dizaines d'antivirus : <!-- vt -->[Voir l’analyse VirusTotal de la version 1.0.1](https://www.virustotal.com/gui/file/771c766916792e5b3fdf4a5ce48ff3e8662a57d602a5001502228ee9eafd491f)<!-- /vt -->
+
 ## D'où viennent les valeurs
 
 Les valeurs sont celles de [bssmvalues.com](https://bssmvalues.com/values), récupérées au lancement puis toutes les 15 minutes. Elles sont en **Signs** comme sur le site (1 Sign = la valeur d'un Star Sign). Une connexion internet est nécessaire. Sans internet, BSSTrade utilise les dernières valeurs qu'il a récupérées.
